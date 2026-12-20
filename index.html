@@ -6,61 +6,77 @@
   <title>Ashedul Haque | AI Agent Developer & Automation Engineer</title>
   <style>
     :root {
-      --bg: #070b14;
-      --surface: rgba(18, 27, 48, 0.78);
+      --bg: #060a14;
+      --surface: rgba(16, 25, 45, 0.82);
+      --surface-solid: #10192d;
       --border: rgba(148, 163, 184, 0.16);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent2: #22c55e;
+      --accent-dark: #0ea5e9;
+      --green: #22c55e;
       --purple: #818cf8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
       background:
-        radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.18), transparent 38%),
-        radial-gradient(circle at 12% 35%, rgba(129, 140, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.18), transparent 36%),
+        radial-gradient(circle at 10% 38%, rgba(129, 140, 248, 0.14), transparent 40%),
         var(--bg);
       color: var(--text);
       line-height: 1.65;
       padding: 0 20px;
-      min-height: 100vh;
     }
-    .container { max-width: 980px; margin: 0 auto; }
+    .container { max-width: 1020px; margin: 0 auto; }
 
+    /* Navbar */
     nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 20px 0;
+      padding: 16px 0;
+      backdrop-filter: blur(12px);
+      background: rgba(6, 10, 20, 0.78);
       border-bottom: 1px solid var(--border);
     }
-    .brand { font-weight: 700; font-size: 1rem; letter-spacing: 0.3px; }
+    .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.2px; text-decoration: none; color: var(--text); }
     .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 18px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); }
     .lang-btn {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 7px 14px;
+      padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      transition: all 0.2s ease;
+      transition: all 0.2s;
     }
     .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
 
+    /* Hero */
     header {
-      padding: 56px 0 48px;
-      border-bottom: 1px solid var(--border);
+      padding: 60px 0 46px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 32px;
+      gap: 36px;
       justify-content: space-between;
     }
-    .hero-text { flex: 1 1 520px; }
+    .hero-text { flex: 1 1 540px; }
     .badge {
       display: inline-flex;
       align-items: center;
@@ -70,50 +86,40 @@
       border: 1px solid rgba(56, 189, 248, 0.3);
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       margin-bottom: 18px;
     }
     .badge-dot {
       width: 8px; height: 8px; border-radius: 50%;
-      background: var(--accent2);
-      box-shadow: 0 0 8px var(--accent2);
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
     }
     h1 {
-      font-size: clamp(2.1rem, 5vw, 3.3rem);
-      line-height: 1.12;
+      font-size: clamp(2.1rem, 5vw, 3.25rem);
+      line-height: 1.13;
       margin-bottom: 14px;
-      background: linear-gradient(90deg, #ffffff, #93c5fd);
+      background: linear-gradient(90deg, #ffffff, #bae6fd);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .subtitle { font-size: 1.05rem; color: var(--muted); max-width: 620px; margin-bottom: 26px; }
-
+    .hero-sub { font-size: 1.05rem; color: var(--muted); max-width: 630px; margin-bottom: 26px; }
     .avatar-wrap {
-      width: 148px;
-      height: 148px;
-      border-radius: 50%;
-      padding: 4px;
+      width: 158px; height: 158px; border-radius: 50%; padding: 4px;
       background: linear-gradient(135deg, var(--accent), var(--purple));
-      box-shadow: 0 12px 32px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 14px 36px rgba(56, 189, 248, 0.22);
       flex-shrink: 0;
     }
     .avatar-inner {
-      width: 100%; height: 100%;
-      border-radius: 50%;
+      width: 100%; height: 100%; border-radius: 50%;
       background: #0f172a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.5rem;
-      font-weight: 800;
-      color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.6rem; font-weight: 800; color: var(--accent);
       overflow: hidden;
     }
-    .avatar-inner img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+    /* Buttons */
     .cta-group { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
       display: inline-block;
@@ -122,18 +128,20 @@
       text-decoration: none;
       font-weight: 600;
       font-size: 0.92rem;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.16s, border-color 0.16s, opacity 0.16s;
     }
-    .btn:hover { transform: translateY(-2px); }
+    .btn:hover { transform: translateY(-2px); opacity: 0.94; }
     .btn-primary {
-      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
       color: #041222;
-      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.28);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.26);
     }
     .btn-whatsapp {
       background: linear-gradient(135deg, #22c55e, #16a34a);
       color: #041d0d;
-      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.25);
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.24);
     }
     .btn-secondary {
       background: var(--surface);
@@ -142,11 +150,32 @@
     }
     .btn-secondary:hover { border-color: var(--accent); }
 
-    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
-    h2 { font-size: 1.5rem; margin-bottom: 22px; letter-spacing: -0.2px; }
+    /* Stats Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      padding: 20px 0 42px;
+      border-bottom: 1px solid var(--border);
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--accent); }
+    .stat-lbl { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    /* Sections */
+    section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.55rem; margin-bottom: 10px; letter-spacing: -0.2px; }
+    .sec-lead { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; max-width: 680px; }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 18px;
     }
     .card {
@@ -157,56 +186,112 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      backdrop-filter: blur(8px);
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.18s, border-color 0.18s;
     }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(56, 189, 248, 0.45);
+    .card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.42); }
+    .card h3 { font-size: 1.08rem; margin-bottom: 10px; }
+    .psr { font-size: 0.89rem; color: var(--muted); margin-bottom: 14px; }
+    .psr div { margin-bottom: 6px; }
+    .psr strong { color: #e2e8f0; font-weight: 600; }
+    .live {
+      display: inline-block;
+      color: var(--green);
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
     }
-    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
-    .card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+    .soon {
+      display: inline-block;
+      color: #facc15;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
     .tag {
-      font-size: 0.74rem;
-      padding: 3px 10px;
+      font-size: 0.73rem;
+      padding: 3px 9px;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.1);
       color: #bae6fd;
       border: 1px solid rgba(56, 189, 248, 0.18);
     }
-    .live {
-      display: inline-block;
-      color: var(--accent2);
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      letter-spacing: 0.3px;
-    }
-    .card a { color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
-    .card a:hover { text-decoration: underline; }
+    .card a.card-link { color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+    .card a.card-link:hover { text-decoration: underline; }
 
+    /* Packages */
+    .pkg-featured { border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 10px 30px rgba(56, 189, 248, 0.12); }
+    .pkg-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+    .pkg-price { font-size: 1.35rem; font-weight: 800; margin-bottom: 12px; color: var(--text); }
+    .pkg-list { list-style: none; margin-bottom: 18px; }
+    .pkg-list li { font-size: 0.88rem; color: var(--muted); padding: 4px 0; }
+    .pkg-list li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+
+    /* Trust Grid */
+    .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .trust-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .trust-item h3 { font-size: 0.98rem; margin-bottom: 6px; color: #e0f2fe; }
+    .trust-item p { font-size: 0.86rem; color: var(--muted); }
+
+    /* Tech Stack */
     .skills { display: flex; flex-wrap: wrap; gap: 10px; }
     .skill {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 8px 15px;
+      padding: 8px 14px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: #dbeafe;
     }
-    .contact-desc { color: var(--muted); margin-bottom: 22px; max-width: 620px; }
+
+    /* Contact & Inquiry Form */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    .form-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b1222;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
 
     footer {
-      padding: 36px 0 56px;
+      padding: 36px 0 54px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
     footer a { color: var(--accent); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
-    @media (max-width: 640px) {
-      header { padding: 40px 0; text-align: center; justify-content: center; }
+
+    @media (max-width: 700px) {
+      .nav-links a { display: none; }
+      header { padding: 40px 0 32px; text-align: center; justify-content: center; }
       .cta-group { justify-content: center; }
     }
   </style>
@@ -214,23 +299,31 @@
 <body>
   <div class="container">
     <nav>
-      <div class="brand">Ashedul<span>.AI</span></div>
-      <button class="lang-btn" id="langToggle" onclick="toggleLang()">বাংলা</button>
+      <a href="#" class="brand">Ashedul<span>.AI</span></a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#packages">Packages</a>
+        <a href="#trust">Security</a>
+        <a href="#contact">Contact</a>
+        <button class="lang-btn" id="langToggle" onclick="toggleLang()">বাংলা</button>
+      </div>
     </nav>
 
     <header>
       <div class="hero-text">
-        <div class="badge"><span class="badge-dot"></span><span id="badgeText">Available for AI Automation Projects · Busan, South Korea</span></div>
-        <h1>Ashedul Haque</h1>
-        <p class="subtitle" id="heroSub">
-          AI Agent Developer &amp; AI Automation Engineer building custom multilingual chatbots,
-          n8n workflow automations, RAG knowledge systems, and 24/7 cloud-hosted AI bots
-          in English, Bangla, and Korean.
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span id="badgeText">Available for AI Automation Projects · Busan, South Korea</span>
+        </div>
+        <h1 id="heroTitle">Ashedul Haque</h1>
+        <p class="hero-sub" id="heroSub">
+          AI Agent Developer &amp; n8n Automation Engineer helping businesses automate customer replies,
+          lead scoring, and repetitive workflows — in <strong>English, বাংলা &amp; 한국어</strong>.
         </p>
         <div class="cta-group">
           <a class="btn btn-primary" href="https://t.me/ashedul_korean_tutor_bot" target="_blank" id="btnBot">Try Live Telegram AI Bot</a>
           <a class="btn btn-whatsapp" href="https://wa.me/8801910829802" target="_blank">WhatsApp</a>
-          <a class="btn btn-secondary" href="https://github.com/ashedulbd-cmd/my-first-ai-agent" target="_blank" id="btnCode">View GitHub Code</a>
+          <a class="btn btn-secondary" href="#contact" id="btnQuote">Get Free Quote</a>
         </div>
       </div>
 
@@ -241,17 +334,41 @@
       </div>
     </header>
 
-    <section>
-      <h2 id="projTitle">Featured AI Projects</h2>
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-val">24/7 Live</div>
+        <div class="stat-lbl" id="st1">Cloud-Hosted Production Bot</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">3 Languages</div>
+        <div class="stat-lbl" id="st2">English · বাংলা · 한국어</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">100% Yours</div>
+        <div class="stat-lbl" id="st3">Client API Keys &amp; Data Ownership</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">Free Audit</div>
+        <div class="stat-lbl" id="st4">Workflow Review Before You Pay</div>
+      </div>
+    </div>
+
+    <section id="projects">
+      <h2 id="projTitle">Featured AI Systems &amp; Live Demos</h2>
+      <p class="sec-lead" id="projLead">
+        Real systems built to solve business problems — focused on reliability, fast replies, and measurable outcomes.
+      </p>
+
       <div class="grid">
         <div class="card">
           <div>
             <div class="live">● LIVE 24/7 ON CLOUD</div>
             <h3>Korean Tutor Telegram AI Bot</h3>
-            <p>
-              24/7 live Telegram bot helping Bangla speakers learn practical Korean phrases
-              for daily life in South Korea using Groq LLM and pure Python stdlib.
-            </p>
+            <div class="psr">
+              <div><strong>Problem:</strong> Bangla speakers in Korea need instant daily Korean phrase help anytime.</div>
+              <div><strong>Solution:</strong> Pure Python bot connected to Groq LLM, deployed 24/7 on cloud hosting with secret environment variables.</div>
+              <div><strong>Result:</strong> Zero-downtime instant multilingual replies — even with local machine offline.</div>
+            </div>
             <div class="tags">
               <span class="tag">Python</span>
               <span class="tag">Groq LLM</span>
@@ -259,74 +376,155 @@
               <span class="tag">Cloud Hosted</span>
             </div>
           </div>
-          <a href="https://t.me/ashedul_korean_tutor_bot" target="_blank">Open @ashedul_korean_tutor_bot →</a>
+          <a class="card-link" href="https://t.me/ashedul_korean_tutor_bot" target="_blank">Try @ashedul_korean_tutor_bot →</a>
         </div>
 
         <div class="card">
           <div>
+            <div class="live">● TESTED END-TO-END</div>
             <h3>AI Lead Scoring &amp; Automation Agent</h3>
-            <p>
-              End-to-end n8n workflow connecting an inquiry form, Groq AI Agent lead qualification
-              (Hot/Warm/Cold + Bengali outreach draft), and automated Data Table logging.
-            </p>
+            <div class="psr">
+              <div><strong>Problem:</strong> Manual review of business inquiries wastes time and causes missed hot leads.</div>
+              <div><strong>Solution:</strong> Self-hosted n8n workflow connecting intake form → Groq AI qualification (Hot/Warm/Cold + draft reply) → Data Table logging.</div>
+              <div><strong>Result:</strong> Instant lead triage and ready-to-send outreach drafts saved automatically.</div>
+            </div>
             <div class="tags">
               <span class="tag">n8n</span>
-              <span class="tag">AI Agent</span>
               <span class="tag">Docker</span>
+              <span class="tag">AI Agent</span>
               <span class="tag">Data Tables</span>
             </div>
           </div>
-          <a href="https://github.com/ashedulbd-cmd/my-first-ai-agent" target="_blank">View Repository →</a>
+          <a class="card-link" href="https://github.com/ashedulbd-cmd/my-first-ai-agent" target="_blank">View Source Repository →</a>
         </div>
 
         <div class="card">
           <div>
             <h3>Strict RAG Q&amp;A Knowledge Bot</h3>
-            <p>
-              Document-grounded AI assistant that answers business FAQs strictly from custom
-              knowledge files without hallucinating unverified details.
-            </p>
+            <div class="psr">
+              <div><strong>Problem:</strong> Standard AI chatbots invent wrong prices, policies, or business answers.</div>
+              <div><strong>Solution:</strong> Retrieval-augmented Python agent strictly grounded in custom business documents (`knowledge.txt`).</div>
+              <div><strong>Result:</strong> Accurate, trustworthy FAQ answers without hallucinations.</div>
+            </div>
             <div class="tags">
               <span class="tag">RAG</span>
               <span class="tag">Python</span>
-              <span class="tag">Prompt Engineering</span>
+              <span class="tag">Prompt Guardrails</span>
             </div>
           </div>
-          <a href="https://github.com/ashedulbd-cmd/my-first-ai-agent" target="_blank">See rag_bot.py →</a>
+          <a class="card-link" href="https://github.com/ashedulbd-cmd/my-first-ai-agent" target="_blank">See rag_bot.py →</a>
         </div>
 
         <div class="card">
           <div>
             <h3>Tool-Calling &amp; Memory AI Agents</h3>
-            <p>
-              Function-calling agent that runs live tools (time lookup, note saving) plus
-              an SQLite-powered chatbot with persistent long-term memory across restarts.
-            </p>
+            <div class="psr">
+              <div><strong>Problem:</strong> Basic chatbots forget past conversations and cannot take real actions.</div>
+              <div><strong>Solution:</strong> Function-calling agent (`get_current_time`, `save_note`) paired with SQLite persistent long-term memory.</div>
+              <div><strong>Result:</strong> Remembers users across restarts and executes structured tasks.</div>
+            </div>
             <div class="tags">
               <span class="tag">Tool Calling</span>
               <span class="tag">SQLite</span>
               <span class="tag">Persistent Memory</span>
             </div>
           </div>
-          <a href="https://github.com/ashedulbd-cmd/my-first-ai-agent" target="_blank">See tool_agent.py &amp; memory_bot.py →</a>
+          <a class="card-link" href="https://github.com/ashedulbd-cmd/my-first-ai-agent" target="_blank">See tool_agent.py &amp; memory_bot.py →</a>
+        </div>
+      </div>
+
+      <h3 style="margin-top:34px; margin-bottom:14px; font-size:1.1rem; color:#e2e8f0;" id="soonTitle">Upcoming Live Demos (In Progress)</h3>
+      <div class="grid">
+        <div class="card">
+          <div class="soon">◌ IN DEVELOPMENT</div>
+          <h3>Facebook Page AI Reply Agent</h3>
+          <p class="psr">Auto-reply to Page comments &amp; inbox inquiries with lead capture inside n8n (official Meta Graph API).</p>
+        </div>
+        <div class="card">
+          <div class="soon">◌ IN DEVELOPMENT</div>
+          <h3>YouTube Content &amp; SEO Agent</h3>
+          <p class="psr">Generates scripts, high-CTR titles, tags, descriptions, and weekly analytics summaries automatically.</p>
+        </div>
+        <div class="card">
+          <div class="soon">◌ IN DEVELOPMENT</div>
+          <h3>WhatsApp Business AI Agent</h3>
+          <p class="psr">24/7 customer inquiry handling &amp; booking qualification via the official WhatsApp Business API.</p>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2 id="servTitle">Services I Build</h2>
+    <section id="packages">
+      <h2 id="pkgTitle">Service Packages</h2>
+      <p class="sec-lead" id="pkgLead">
+        Flexible pricing based on workflow complexity — every project starts with a free consultation.
+      </p>
       <div class="grid">
         <div class="card">
-          <h3 id="s1t">Multilingual AI Support Bots</h3>
-          <p id="s1p">Korean, Bangla, and English chatbots for restaurants, shops, clinics, and Telegram communities.</p>
+          <div>
+            <div class="pkg-label">Starter</div>
+            <div class="pkg-price" id="p1price">Custom Quote</div>
+            <ul class="pkg-list">
+              <li>1 custom AI chatbot (Telegram or FAQ RAG)</li>
+              <li>Multilingual support (EN / BN / KR)</li>
+              <li>Setup on your own API keys</li>
+              <li>Live testing &amp; basic handover guide</li>
+            </ul>
+          </div>
+          <a class="btn btn-secondary" href="#contact">Ask About Starter</a>
         </div>
-        <div class="card">
-          <h3 id="s2t">Lead Capture &amp; Workflow Automation</h3>
-          <p id="s2p">Automated n8n pipelines that capture inquiries, score leads with AI, and log replies automatically.</p>
+
+        <div class="card pkg-featured">
+          <div>
+            <div class="pkg-label">Growth · Most Popular</div>
+            <div class="pkg-price" id="p2price">Custom Quote</div>
+            <ul class="pkg-list">
+              <li>AI chatbot + n8n lead capture pipeline</li>
+              <li>Auto lead scoring &amp; draft replies</li>
+              <li>Google Sheets / Data Table logging</li>
+              <li>Error alert notifications included</li>
+              <li>Cloud deployment walkthrough</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="#contact">Request Free Audit</a>
         </div>
+
         <div class="card">
-          <h3 id="s3t">Custom Knowledge &amp; FAQ Agents</h3>
-          <p id="s3p">Private document-grounded RAG assistants tailored to your business policies, menus, or services.</p>
+          <div>
+            <div class="pkg-label">Monthly Care</div>
+            <div class="pkg-price" id="p3price">Flexible Retainer</div>
+            <ul class="pkg-list">
+              <li>Ongoing workflow monitoring &amp; bug fixes</li>
+              <li>Prompt &amp; knowledge-base updates</li>
+              <li>New feature additions as you scale</li>
+              <li>Priority WhatsApp &amp; Email support</li>
+            </ul>
+          </div>
+          <a class="btn btn-secondary" href="#contact">Discuss Care Plan</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust">
+      <h2 id="trustTitle">How I Keep Your Business Safe</h2>
+      <p class="sec-lead" id="trustLead">
+        Practical reliability rules built into every AI workflow I deliver.
+      </p>
+      <div class="trust-grid">
+        <div class="trust-item">
+          <h3>Your Accounts &amp; Keys</h3>
+          <p>Everything runs on your own API keys and accounts — never locked into mine.</p>
+        </div>
+        <div class="trust-item">
+          <h3>100% Data Ownership</h3>
+          <p>Your customer leads, chat logs, and documents always stay under your control.</p>
+        </div>
+        <div class="trust-item">
+          <h3>Error Alerts &amp; Logs</h3>
+          <p>Workflows include basic error handling so you know right away if anything stops.</p>
+        </div>
+        <div class="trust-item">
+          <h3>Human Approval First</h3>
+          <p>Sensitive actions (sending bulk messages or spending) keep you in control.</p>
         </div>
       </div>
     </section>
@@ -335,29 +533,64 @@
       <h2 id="stackTitle">Tech Stack</h2>
       <div class="skills">
         <span class="skill">Python</span>
+        <span class="skill">n8n (Self-Hosted)</span>
         <span class="skill">Groq Cloud API</span>
         <span class="skill">Google AI Studio</span>
-        <span class="skill">n8n (Self-Hosted)</span>
         <span class="skill">Docker</span>
-        <span class="skill">Git &amp; GitHub</span>
+        <span class="skill">RAG &amp; Knowledge Bases</span>
+        <span class="skill">Tool Calling</span>
         <span class="skill">SQLite</span>
-        <span class="skill">RAG &amp; Tool Calling</span>
         <span class="skill">Telegram Bot API</span>
         <span class="skill">MCP</span>
+        <span class="skill">Git &amp; GitHub</span>
       </div>
     </section>
 
     <section id="contact">
-      <h2 id="contactTitle">Get in Touch</h2>
-      <p class="contact-desc" id="contactDesc">
-        Need a custom AI chatbot, lead generation agent, or workflow automation for your business?
-        Reach out directly via WhatsApp, Email, LinkedIn, or Facebook.
+      <h2 id="contactTitle">Start a Project</h2>
+      <p class="sec-lead" id="contactDesc">
+        Tell me what you want to automate, or message me directly on WhatsApp, Email, LinkedIn, or Facebook.
       </p>
-      <div class="cta-group">
-        <a class="btn btn-whatsapp" href="https://wa.me/8801910829802" target="_blank">WhatsApp</a>
-        <a class="btn btn-primary" href="mailto:ashedul786@gmail.com">Email Me</a>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/ashedul-haque/" target="_blank">LinkedIn</a>
-        <a class="btn btn-secondary" href="https://www.facebook.com/ashedul.haque" target="_blank">Facebook</a>
+
+      <div class="contact-layout">
+        <div>
+          <div class="cta-group" style="margin-bottom:18px;">
+            <a class="btn btn-whatsapp" href="https://wa.me/8801910829802" target="_blank">WhatsApp</a>
+            <a class="btn btn-primary" href="mailto:ashedul786@gmail.com">Email Me</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/ashedul-haque/" target="_blank">LinkedIn</a>
+            <a class="btn btn-secondary" href="https://www.facebook.com/ashedul.haque" target="_blank">Facebook</a>
+          </div>
+          <p style="font-size:0.9rem; color:var(--muted);">
+            Based in <strong>Busan, South Korea</strong> (KST / UTC+9)<br />
+            Email: <a href="mailto:ashedul786@gmail.com" style="color:var(--accent); text-decoration:none;">ashedul786@gmail.com</a><br />
+            WhatsApp: <a href="https://wa.me/8801910829802" target="_blank" style="color:var(--accent); text-decoration:none;">+880 1910-829802</a>
+          </p>
+        </div>
+
+        <form class="form-box" onsubmit="sendInquiry(event)">
+          <div class="field">
+            <label for="fName" id="lName">Your Name</label>
+            <input type="text" id="fName" required placeholder="e.g. Rahim / Alex" />
+          </div>
+          <div class="field">
+            <label for="fService" id="lServ">What do you need?</label>
+            <select id="fService">
+              <option>AI Customer Support Chatbot</option>
+              <option>n8n Lead Scoring &amp; Automation</option>
+              <option>Facebook / WhatsApp / Telegram Bot</option>
+              <option>Custom RAG Knowledge Assistant</option>
+              <option>Monthly Maintenance / Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fMsg" id="lMsg">Short Project Details</label>
+            <textarea id="fMsg" rows="3" required placeholder="Tell me about your business and what you want to automate..."></textarea>
+          </div>
+          <div class="cta-group">
+            <button type="submit" class="btn btn-whatsapp" id="btnSendWA">Send via WhatsApp</button>
+            <button type="button" class="btn btn-secondary" onclick="sendViaEmail()" id="btnSendMail">Send via Email</button>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -385,30 +618,53 @@
       document.getElementById("badgeText").textContent = isBn
         ? "AI অটোমেশন প্রজেক্টের জন্য উপলব্ধ · বুসান, দক্ষিণ কোরিয়া"
         : "Available for AI Automation Projects · Busan, South Korea";
-      document.getElementById("heroSub").textContent = isBn
-        ? "আমি বাংলা, ইংরেজি ও কোরিয়ান ভাষায় কাস্টম AI চ্যাটবট, n8n অটোমেশন, RAG নলেজ সিস্টেম এবং ২৪/৭ ক্লাউড-হোস্টেড AI বট তৈরি করি।"
-        : "AI Agent Developer & AI Automation Engineer building custom multilingual chatbots, n8n workflow automations, RAG knowledge systems, and 24/7 cloud-hosted AI bots in English, Bangla, and Korean.";
+      document.getElementById("heroSub").innerHTML = isBn
+        ? "আমি ব্যবসার জন্য কাস্টম চ্যাটবট, AI লিড স্কোরিং ও n8n অটোমেশন তৈরি করি — <strong>বাংলা, ইংরেজি ও কোরিয়ান</strong> ভাষায়।"
+        : "AI Agent Developer &amp; n8n Automation Engineer helping businesses automate customer replies, lead scoring, and repetitive workflows — in <strong>English, বাংলা &amp; 한국어</strong>.";
       document.getElementById("btnBot").textContent = isBn ? "লাইভ Telegram বট দেখুন" : "Try Live Telegram AI Bot";
-      document.getElementById("btnCode").textContent = isBn ? "GitHub কোড দেখুন" : "View GitHub Code";
-      document.getElementById("projTitle").textContent = isBn ? "আমার AI প্রজেক্টসমূহ" : "Featured AI Projects";
-      document.getElementById("servTitle").textContent = isBn ? "যেসব সার্ভিস দিই" : "Services I Build";
-      document.getElementById("s1t").textContent = isBn ? "বহুভাষিক AI সাপোর্ট বট" : "Multilingual AI Support Bots";
-      document.getElementById("s1p").textContent = isBn
-        ? "রেস্টুরেন্ট, দোকান, ক্লিনিক ও Telegram কমিউনিটির জন্য কোরিয়ান, বাংলা ও ইংরেজি চ্যাটবট।"
-        : "Korean, Bangla, and English chatbots for restaurants, shops, clinics, and Telegram communities.";
-      document.getElementById("s2t").textContent = isBn ? "লিড ও ওয়ার্কফ্লো অটোমেশন" : "Lead Capture & Workflow Automation";
-      document.getElementById("s2p").textContent = isBn
-        ? "ফর্ম থেকে লিড সংগ্রহ, AI স্কোরিং এবং অটো রিপ্লাই সেভ করার সম্পূর্ণ n8n পাইপলাইন।"
-        : "Automated n8n pipelines that capture inquiries, score leads with AI, and log replies automatically.";
-      document.getElementById("s3t").textContent = isBn ? "কাস্টম নলেজ ও FAQ এজেন্ট" : "Custom Knowledge & FAQ Agents";
-      document.getElementById("s3p").textContent = isBn
-        ? "আপনার ব্যবসার ডকুমেন্ট, মেনু বা পলিসি থেকে নির্ভুল উত্তর দেওয়া প্রাইভেট RAG অ্যাসিস্ট্যান্ট।"
-        : "Private document-grounded RAG assistants tailored to your business policies, menus, or services.";
+      document.getElementById("btnQuote").textContent = isBn ? "ফ্রি কোটেশন নিন" : "Get Free Quote";
+      document.getElementById("projTitle").textContent = isBn ? "আমার AI সিস্টেম ও লাইভ ডেমো" : "Featured AI Systems & Live Demos";
+      document.getElementById("projLead").textContent = isBn
+        ? "বাস্তব ব্যবসার সমস্যা সমাধানের জন্য তৈরি নির্ভরযোগ্য ও দ্রুত AI অটোমেশন।"
+        : "Real systems built to solve business problems — focused on reliability, fast replies, and measurable outcomes.";
+      document.getElementById("soonTitle").textContent = isBn ? "আসন্ন লাইভ ডেমো (কাজ চলছে)" : "Upcoming Live Demos (In Progress)";
+      document.getElementById("pkgTitle").textContent = isBn ? "সার্ভিস প্যাকেজ" : "Service Packages";
+      document.getElementById("pkgLead").textContent = isBn
+        ? "কাজের ধরন অনুযায়ী সহজ প্রাইসিং — প্রতিটি প্রজেক্ট শুরু হয় ফ্রি আলোচনা দিয়ে।"
+        : "Flexible pricing based on workflow complexity — every project starts with a free consultation.";
+      document.getElementById("trustTitle").textContent = isBn ? "আপনার ব্যবসার নিরাপত্তা যেভাবে নিশ্চিত করি" : "How I Keep Your Business Safe";
+      document.getElementById("trustLead").textContent = isBn
+        ? "প্রতিটি প্রজেক্টেই নির্ভরযোগ্যতা ও ডেটা নিরাপত্তাকে সবচেয়ে বেশি গুরুত্ব দেওয়া হয়।"
+        : "Practical reliability rules built into every AI workflow I deliver.";
       document.getElementById("stackTitle").textContent = isBn ? "ব্যবহৃত টেকনোলজি" : "Tech Stack";
-      document.getElementById("contactTitle").textContent = isBn ? "যোগাযোগ করুন" : "Get in Touch";
+      document.getElementById("contactTitle").textContent = isBn ? "প্রজেক্ট শুরু করুন" : "Start a Project";
       document.getElementById("contactDesc").textContent = isBn
-        ? "আপনার ব্যবসার জন্য কাস্টম AI চ্যাটবট বা অটোমেশন প্রয়োজন? সরাসরি WhatsApp, Email, LinkedIn বা Facebook-এ মেসেজ দিন।"
-        : "Need a custom AI chatbot, lead generation agent, or workflow automation for your business? Reach out directly via WhatsApp, Email, LinkedIn, or Facebook.";
+        ? "আপনার ব্যবসার কী অটোমেট করতে চান লিখুন, অথবা সরাসরি WhatsApp, Email, LinkedIn বা Facebook-এ যোগাযোগ করুন।"
+        : "Tell me what you want to automate, or message me directly on WhatsApp, Email, LinkedIn, or Facebook.";
+      document.getElementById("lName").textContent = isBn ? "আপনার নাম" : "Your Name";
+      document.getElementById("lServ").textContent = isBn ? "কী প্রয়োজন?" : "What do you need?";
+      document.getElementById("lMsg").textContent = isBn ? "সংক্ষেপে প্রজেক্টের বিবরণ" : "Short Project Details";
+      document.getElementById("btnSendWA").textContent = isBn ? "WhatsApp-এ পাঠান" : "Send via WhatsApp";
+      document.getElementById("btnSendMail").textContent = isBn ? "Email-এ পাঠান" : "Send via Email";
+    }
+
+    function buildMessage() {
+      const name = document.getElementById("fName").value.trim() || "Client";
+      const service = document.getElementById("fService").value;
+      const msg = document.getElementById("fMsg").value.trim();
+      return `Hi Ashedul! My name is ${name}.\nInterested in: ${service}\nDetails: ${msg}`;
+    }
+
+    function sendInquiry(e) {
+      e.preventDefault();
+      const text = encodeURIComponent(buildMessage());
+      window.open(`https://wa.me/8801910829802?text=${text}`, "_blank");
+    }
+
+    function sendViaEmail() {
+      const subject = encodeURIComponent("AI Automation Inquiry — " + (document.getElementById("fService").value));
+      const body = encodeURIComponent(buildMessage());
+      window.location.href = `mailto:ashedul786@gmail.com?subject=${subject}&body=${body}`;
     }
   </script>
 </body>
